@@ -17,13 +17,11 @@ data/
   floorsheet_complete_verified_bundle_03_of_08.zip
   floorsheet_complete_verified_bundle_04_of_08.zip
   floorsheet_complete_verified_bundle_05_of_08.zip
-  floorsheet_complete_verified_bundle_06_of_08_part_A.zip
-  floorsheet_complete_verified_bundle_06_of_08_part_B.zip
+  floorsheet_complete_verified_bundle_06_of_08.zip
   floorsheet_complete_verified_bundle_07_of_08.zip
   floorsheet_complete_verified_bundle_08_of_08.zip
   adjusted_ohlcv.sql
   fundamentals.sql
-  SHA256SUMS                         # author-generated, recommended
 ```
 
 | Source | Required original coverage |
