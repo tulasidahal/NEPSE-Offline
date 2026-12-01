@@ -1,0 +1,1 @@
+{"row": {"model": "cnn", "protocol": "walk_forward", "target": "dir20", "n_test": 331383, "train_sec": 49.6, "auc": 0.5037, "auc_ci_low": 0.4916, "auc_ci_high": 0.5156, "delta_vs_hgb_low": -0.0457, "delta_vs_hgb_high": -0.0178}, "by_year": {"2021": 0.4602, "2022": 0.4148, "2023": 0.4781, "2024": 0.5438, "2025": 0.6114, "2026": 0.4946}}

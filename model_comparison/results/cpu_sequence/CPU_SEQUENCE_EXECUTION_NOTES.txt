@@ -1,0 +1,8 @@
+Exact command: python run_models.py --work work --out model_out --models lstm,gru --targets dir1,price1 --device cpu --epochs 5 --max_train 200000
+Python/pandas environment: Python 3.13.5; pandas 3.0.2; torch 2.10.0+cpu.
+All 8 sequence prediction files completed: lstm/gru x dir1/price1 x walk_forward/shuffled_cv.
+The supplied command terminated with exit code 143 ONLY AFTER training completed, while its serial 1000-replicate reporting loop was running.
+The 50-row summary and 34-entry by_year reports were assembled independently from the cached prediction files; the 42 previous rows were preserved byte-for-byte at their parsed values.
+For four new classification rows, 95% bootstrap intervals and paired HGB deltas were calculated using 1,000 date-block resamples, seed 0 and an equivalent day-weighted AUC.
+Eight model_out/preds/ files are preserved in the workspace; not included in this compact report ZIP.
+Original run_models.py and RUN_MODELS.md unchanged.

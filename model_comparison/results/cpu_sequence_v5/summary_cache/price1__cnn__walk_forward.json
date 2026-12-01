@@ -1,0 +1,1 @@
+{"row": {"model": "cnn", "protocol": "walk_forward", "target": "price1", "n_test": 339444, "train_sec": 59.0, "rmse": 62.28, "mape": 1.777, "rmse_logret": 0.02714}, "by_year": null}

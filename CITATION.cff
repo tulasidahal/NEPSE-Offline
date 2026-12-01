@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite the associated research paper when using this artifact. Confirm final citation metadata before public release."
+title: "NEPSE research artifact: offline reproduction"
+type: software
+authors:
+  - family-names: Dahal
+    given-names: Tulasi
+  - family-names: Basyal
+    given-names: Kishor
+version: "0.1.0"

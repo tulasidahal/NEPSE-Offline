@@ -1,0 +1,1 @@
+{"row": {"model": "hgb", "protocol": "shuffled_cv", "target": "price1", "n_test": 390427, "train_sec": 22.0, "rmse": 56.876, "mape": 1.515, "rmse_logret": 0.024}, "by_year": null}

@@ -1,0 +1,1 @@
+{"row": {"model": "tcn", "protocol": "shuffled_cv", "target": "limup", "n_test": 390432, "train_sec": 430.8, "auc": 0.8558, "auc_ci_low": 0.8438, "auc_ci_high": 0.8672, "delta_vs_hgb_low": -0.0606, "delta_vs_hgb_high": -0.0404}, "by_year": {"2019": 0.8287, "2020": 0.7813, "2021": 0.8407, "2022": 0.8195, "2023": 0.8443, "2024": 0.8017, "2025": 0.8694, "2026": 0.9026}}

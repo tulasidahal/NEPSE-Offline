@@ -1,4 +1,6 @@
-# NEPSE research — offline reproduction
+# NEPSE research artifact — offline reproduction
+
+Research artifact prepared from the supplied `nepse_icde2027_project_v18.zip` for the ICDE 2027 Industry & Application Track. The computation is local: no Django server, MySQL, ClickHouse, credentials, API keys, or live market connection is required.
 
 **Release status:** the archived aggregate results are unchanged; the raw historical inputs and manuscript were not part of v18. The adapters and smoke tests have been exercised locally, but a full real-data reproduction and manuscript-table audit have not yet been completed. Do not cite this package as an independently verified full reproduction until the original data are run and the resulting verification report is reviewed.
 
@@ -15,7 +17,8 @@ data/
   floorsheet_complete_verified_bundle_03_of_08.zip
   floorsheet_complete_verified_bundle_04_of_08.zip
   floorsheet_complete_verified_bundle_05_of_08.zip
-  floorsheet_complete_verified_bundle_06_of_08.zip
+  floorsheet_complete_verified_bundle_06_of_08_part_A.zip
+  floorsheet_complete_verified_bundle_06_of_08_part_B.zip
   floorsheet_complete_verified_bundle_07_of_08.zip
   floorsheet_complete_verified_bundle_08_of_08.zip
   adjusted_ohlcv.sql
@@ -35,7 +38,7 @@ The vendor OHLCV must include index rows with symbol `NEPSE`. It is the adjusted
 
 The loader accepts ordinary uncompressed `.sql` exports (INSERT statements with explicit columns or a multiline CREATE TABLE schema) or `.csv` files. Names containing `daywiseadjusted`, `livedata_adjusted`, `adjusted_ohlcv` or `ohlcv`, and `fundamentals`, `symbolfundamentaldataall`, `fundamental_symbol_data_all`, or `fund_raw` are recognized. If there are multiple matching files or an unfamiliar name, pass the path explicitly. If a SQL dump has multiple tables, select the table using `--ohlcv-table` or `--fundamentals-table`. Do not supply an arbitrary full production database dump.
 
-Required bar columns after mapping: `symbol`, `dt` (or `date`), `open`, `high`, `low`, `close`, `volume`; index rows must already be present. Optional metadata `id`, `ltp`, `sector_id` is not used by the forecasting code. Required fundamental columns: `symbol`, `date`, `eps`, `roe`, `debt_to_equity`, `revenue_growth`, `pe_ratio`, `pb_ratio`, `sector_id`. The adapter accepts common aliases and ISO/Unix epoch dates. It does not guess ambiguous columns, deduplicate bars, or silently truncate new snapshots. The original nominal-date + 61-day availability proxy is retained; do not substitute a new publication calendar for the paper's original experiment.
+Required bar columns after mapping: `symbol`, `dt` (or `date`), `open`, `high`, `low`, `close`, `volume`; index rows must already be present. Optional metadata `id`, `ltp`, `sector_id` is not used by the forecasting code. Required fundamental columns: `symbol`, `date`, `eps`, `roe`, `debt_to_equity`, `revenue_growth`, `pe_ratio`, `pb_ratio`, `sector_id`. The adapter accepts common aliases and mixed ISO calendar dates, 9- or 10-digit Unix seconds and 12- or 13-digit Unix milliseconds within the same date column (including pre-2001 records). Invalid or missing dates fail with the input filename and example row indices. It does not guess ambiguous columns, deduplicate bars, or silently truncate new snapshots. The original nominal-date + 61-day availability proxy is retained; do not substitute a new publication calendar for the paper's original experiment.
 
 The floorsheet adapter accepts direct ZIP members or extracted CSVs named `floorsheet_partNN_YYYY-MM-DD_to_YYYY-MM-DD.csv` with the original nine-column header. It ignores Excel-safe paths, detects conflicting duplicate part numbers, checks full coverage and preserves original trade order and bytes. Archives containing nested archives or a different schema need to be unpacked into their canonical plain CSVs first. The actual nine archives have not been supplied for this release, so their exact member layout has not been confirmed.
 
@@ -150,3 +153,14 @@ python -m unittest discover -s tests -v
 ```
 
 Synthetic fixtures exercise the adapters, aggregation, broker features, compressed store, and verification logic only. They are not evidence for the paper's numerical results. GitHub Actions is configured for Windows and Ubuntu smoke tests, not full-corpus benchmarks.
+
+## Alternative long-format fundamental dump (estimated-release)
+
+The original wide quarterly snapshot (5,625 rows) remains required for strict paper reproduction. A separate mode accepts the corrected `fundamental_symbol_data_all` SQL dump containing `metric`, `value_1`, `date`, and `date_basis`. Place only one fundamental dump in `data/` or select it explicitly. This mode produces a new experiment, not a verified reproduction of the archived paper.
+
+```powershell
+.venv\Scripts\python.exe reproduce.py --fundamental-mode estimated-release --check-data --run-dir runs/input_check_v5
+.venv\Scripts\python.exe reproduce.py --fundamental-mode estimated-release --stage forecast --run-dir runs/estimated_release
+```
+
+`nepse_repro/fundamentals.py` documents exact metric aliases and priority. Annualized EPS is preferred (generic, basic, then diluted; no TTM substitution). Conflicting observations for a selected metric are left missing. Revenue growth is used only if an explicitly named source metric exists; sector IDs remain missing because the dump contains no historical sector mapping. No financial value is fabricated. The actual supplied dump converted to 5,813 symbol-quarter rows, not 5,625. The alternative mode relaxes only the original fundamental row-count gate, not bar or trade counts. `fundamental_conversion.json` records coverage and conflicts. Publication dates are estimates (earlier dates extrapolated); PIT and simulated live joins use them directly, and the nominal ablation uses a constructed release-minus-61-days proxy. Retrospective revisions remain unverified. The verification report deliberately prevents this alternative from claiming an exact paper match, even if some reference outputs agree. The source SQL and archived reference outputs remain unchanged.

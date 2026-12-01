@@ -1,0 +1,15 @@
+test_checksum (test_reproduction.ReproductionTests.test_checksum) ... ok
+test_empty_data_fails_without_claiming_reproduction (test_reproduction.ReproductionTests.test_empty_data_fails_without_claiming_reproduction) ... ok
+test_legacy_epoch_dates (test_reproduction.ReproductionTests.test_legacy_epoch_dates) ... ok
+test_legacy_epoch_sql_dump (test_reproduction.ReproductionTests.test_legacy_epoch_sql_dump) ... ok
+test_missing_and_conflicting_parts (test_reproduction.ReproductionTests.test_missing_and_conflicting_parts) ... ok
+test_mixed_dates_in_same_column (test_reproduction.ReproductionTests.test_mixed_dates_in_same_column) ... ok
+test_mixed_sql_dump_dates (test_reproduction.ReproductionTests.test_mixed_sql_dump_dates) ... ok
+test_split_archives_and_roundtrip (test_reproduction.ReproductionTests.test_split_archives_and_roundtrip) ... ok
+test_sql_formats_and_epoch (test_reproduction.ReproductionTests.test_sql_formats_and_epoch) ... ok
+test_verification_detects_missing_or_changed_values (test_reproduction.ReproductionTests.test_verification_detects_missing_or_changed_values) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 4.620s
+
+OK

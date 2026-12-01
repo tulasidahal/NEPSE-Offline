@@ -1,0 +1,29 @@
+NEPSE v2 execution notes
+
+Updated run_models.py and RUN_MODELS.md exactly from nepse_model_comparison_v2.zip.
+Five original input pickles were restored from work.zip. No v2 script or input file was edited.
+Python 3.13.5, pandas 3.0.2; scikit-learn 1.8.0; no CUDA GPU.
+
+All 42 CPU-model predictions (6 models across applicable targets and protocols)
+were trained and saved in model_out/preds with the original run_models.py.
+The old cache was absent in this runtime; HGB needed to be recalculated.
+No old MLP predictions existed to delete.
+
+HGB reproduction gate PASS (exact rows and within 0.002):
+ dir1  339444 AUC 0.5858579251687281 vs 0.5860
+ limup 339444 AUC 0.8633736891081261 vs 0.8622
+ dir20 331383 AUC 0.535978379 vs 0.5353
+
+Commands 1 and 2 executed and completed all model training but were terminated
+with code 143 during their very slow summary stage. The summary.csv and
+by_year.json files were then generated from the saved predictions via an
+independent mathematically equivalent 1000 day-block weighted AUC bootstrap.
+The first three values printed by the supplied script were checked against
+this independent implementation and matched exactly, including confidence
+intervals and the HGB differences. See log.txt for details.
+
+Command 3 attempted exactly with --device cuda, exit code 1:
+ AssertionError: Torch not compiled with CUDA enabled
+There are no LSTM, GRU, CNN, or TCN prediction files or report rows.
+
+Files: summary.csv, by_year.json, env.json, log.txt.

@@ -1,0 +1,1 @@
+{"row": {"model": "hgb", "protocol": "walk_forward", "target": "limup", "n_test": 339444, "train_sec": 17.9, "auc": 0.8634, "auc_ci_low": 0.8492, "auc_ci_high": 0.8764}, "by_year": {"2021": 0.8215, "2022": 0.8451, "2023": 0.851, "2024": 0.7961, "2025": 0.9016, "2026": 0.9221}}

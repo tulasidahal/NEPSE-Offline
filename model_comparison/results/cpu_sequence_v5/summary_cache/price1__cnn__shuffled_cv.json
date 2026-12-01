@@ -1,0 +1,1 @@
+{"row": {"model": "cnn", "protocol": "shuffled_cv", "target": "price1", "n_test": 390427, "train_sec": 68.1, "rmse": 60.833, "mape": 1.746, "rmse_logret": 0.02692}, "by_year": null}

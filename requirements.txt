@@ -1,0 +1,12 @@
+# Versions recorded by the supplied model-comparison and DuckDB experiments.
+# Python 3.13.5 is recommended for closest agreement.
+numpy==2.4.4
+pandas==3.0.2
+scikit-learn==1.8.0
+duckdb==1.4.2
+xgboost==3.1.3
+lightgbm==4.6.0
+catboost==1.2.8
+torch==2.10.0
+# Figure dependency; original exact version not recorded.
+matplotlib>=3.9,<4

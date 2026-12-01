@@ -1,0 +1,1 @@
+{"row": {"model": "gru", "protocol": "shuffled_cv", "target": "dir20", "n_test": 382355, "train_sec": 102.1, "auc": 0.6724, "auc_ci_low": 0.6629, "auc_ci_high": 0.6818, "delta_vs_hgb_low": -0.152, "delta_vs_hgb_high": -0.1346}, "by_year": {"2019": 0.609, "2020": 0.5761, "2021": 0.7174, "2022": 0.7052, "2023": 0.7104, "2024": 0.6962, "2025": 0.7029, "2026": 0.5503}}

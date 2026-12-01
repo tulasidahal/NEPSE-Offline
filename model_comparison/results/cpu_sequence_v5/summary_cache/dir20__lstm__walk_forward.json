@@ -1,0 +1,1 @@
+{"row": {"model": "lstm", "protocol": "walk_forward", "target": "dir20", "n_test": 331383, "train_sec": 97.2, "auc": 0.5066, "auc_ci_low": 0.4935, "auc_ci_high": 0.5197, "delta_vs_hgb_low": -0.0412, "delta_vs_hgb_high": -0.0163}, "by_year": {"2021": 0.4813, "2022": 0.4593, "2023": 0.4928, "2024": 0.5444, "2025": 0.6068, "2026": 0.5005}}
