@@ -1,14 +1,21 @@
-# NEPSE research artifact — offline reproduction
+# NEPSE-Offline
 
-Research artifact prepared from the supplied `nepse_icde2027_project_v18.zip` for the ICDE 2027 Industry & Application Track. The computation is local: no Django server, MySQL, ClickHouse, credentials, API keys, or live market connection is required.
+Offline research artifact for the ICDE 2027 Industry & Application Track, based on Laganisutra's Nepal Stock Exchange (NEPSE) analytics pipeline. It processes historical trade-level floorsheet data, adjusted daily OHLCV and quarterly financial statements to regenerate experimental results and compare them with archived reference results. No production database, API credentials or live market connection is required.
 
-**Release status:** the archived aggregate results are unchanged; the raw historical inputs and manuscript were not part of v18. The adapters and smoke tests have been exercised locally, but a full real-data reproduction and manuscript-table audit have not yet been completed. Do not cite this package as an independently verified full reproduction until the original data are run and the resulting verification report is reviewed.
+## What it does
 
-## 1. Download the original data
+| Stage | Experiments |
+| --- | --- |
+| `forecast` | Trade and broker features, OHLCV reconciliation, inferred corporate actions, point-in-time fundamentals, walk-forward forecasting, ablations and conformal prediction |
+| `surveillance` | Compressed trade storage, round-trip correctness, turnover queries, Count-Min Sketch, synthetic broker-ring detection and controlled export corruption |
+| `efficiency` | DuckDB and Parquet comparisons, pre-aggregation and incremental maintenance benchmarks |
+| `models` | Tabular and sequence model comparisons, walk-forward evaluation and bootstrap confidence intervals |
 
-**Dataset:** [AUTHOR: insert the approved Google Drive folder URL before release].
+## 1. Download the data
 
-Download the following into `data/`. You may leave all nine ZIPs compressed. Filenames with browser-added `(1)` or `(2)` suffixes are accepted for the ZIP bundles. Subdirectories are searched automatically.
+**Dataset:** [Google Drive folder URL to be added by the authors]
+
+Download the following files into the repository's `data/` directory. Leave the floorsheet bundles compressed.
 
 ```text
 data/
@@ -22,143 +29,102 @@ data/
   floorsheet_complete_verified_bundle_08_of_08.zip
   adjusted_ohlcv.sql
   fundamentals.sql
+  SHA256SUMS
 ```
 
-| Source | Required original coverage |
-|---|---:|
-| Canonical floorsheet CSV parts | 61 |
-| Floorsheet rows | 95,688,748 |
-| Vendor OHLCV rows | 540,011 |
-| Fundamentals rows | 5,625 |
-| Panel dates (equities) | 2018-10-01 to 2026-11-05 |
+The updated adapter supports the 61 `cleaned_csv_parts/floorsheet_cleaned_part_NNN.csv` members, as well as the original dated filenames. It normalizes column order and derives canonical filenames from the trade dates without changing the source ZIPs. The vendor OHLCV dump must include the `NEPSE` index. Intermediate panels and feature files (`*.pkl`) are generated locally; a separate unadjusted OHLCV dump is not needed.
 
-The vendor OHLCV must include index rows with symbol `NEPSE`. It is the adjusted vendor series used by the original code. The historical v18 engine infers adjustment factors and raw-equivalent prices using floorsheet prices; a separate unadjusted OHLCV dump is **not an input to the original pipeline**. Keep it outside this artifact unless needed for other research.
+| Dataset | Current input | Archived experiment |
+| --- | ---: | ---: |
+| Floorsheet CSV parts | 61 | 61 |
+| Floorsheet trades (expected; pending full validation) | 95,688,748 | 95,688,748 |
+| Vendor OHLCV rows | 540,729 | 540,011 |
+| Quarterly fundamental records | 5,813 | 5,625 |
 
-The loader accepts ordinary uncompressed `.sql` exports (INSERT statements with explicit columns or a multiline CREATE TABLE schema) or `.csv` files. Names containing `daywiseadjusted`, `livedata_adjusted`, `adjusted_ohlcv` or `ohlcv`, and `fundamentals`, `symbolfundamentaldataall`, `fundamental_symbol_data_all`, or `fund_raw` are recognized. If there are multiple matching files or an unfamiliar name, pass the path explicitly. If a SQL dump has multiple tables, select the table using `--ohlcv-table` or `--fundamentals-table`. Do not supply an arbitrary full production database dump.
+The current fundamental dump is in long format (387,474 metric rows) with estimated publication dates. Use `--fundamental-mode estimated-release` for this dataset. The current release configuration in `nepse_repro/inputs.py` must expect 540,729 vendor bars. Do not change the archived reference results to accommodate these counts.
 
-Required bar columns after mapping: `symbol`, `dt` (or `date`), `open`, `high`, `low`, `close`, `volume`; index rows must already be present. Optional metadata `id`, `ltp`, `sector_id` is not used by the forecasting code. Required fundamental columns: `symbol`, `date`, `eps`, `roe`, `debt_to_equity`, `revenue_growth`, `pe_ratio`, `pb_ratio`, `sector_id`. The adapter accepts common aliases and mixed ISO calendar dates, 9- or 10-digit Unix seconds and 12- or 13-digit Unix milliseconds within the same date column (including pre-2001 records). Invalid or missing dates fail with the input filename and example row indices. It does not guess ambiguous columns, deduplicate bars, or silently truncate new snapshots. The original nominal-date + 61-day availability proxy is retained; do not substitute a new publication calendar for the paper's original experiment.
+## 2. Install
 
-The floorsheet adapter accepts direct ZIP members or extracted CSVs named `floorsheet_partNN_YYYY-MM-DD_to_YYYY-MM-DD.csv` with the original nine-column header. It ignores Excel-safe paths, detects conflicting duplicate part numbers, checks full coverage and preserves original trade order and bytes. Archives containing nested archives or a different schema need to be unpacked into their canonical plain CSVs first. The actual nine archives have not been supplied for this release, so their exact member layout has not been confirmed.
+Python 3.13 is recommended. Run the commands from the repository root. An SSD, at least 16 GB RAM and 30 GB of free disk space are recommended starting points for full-market processing, not measured minimum requirements.
 
-## 2. Install and run
-
-Use Python **3.13** (original model and efficiency run: 3.13.5). Python 3.12 may also be usable but has not been tested for the full dependency set or results. A local SSD, ample RAM (16 GB or more recommended) and at least 30 GB free disk are practical starting points; these are recommendations, not measured requirements. Full-market data extraction, feature generation and all model training can take substantial time. Avoid paths containing single quotes for the legacy DuckDB scripts.
-
-Windows PowerShell, from the extracted repository:
+**Windows (PowerShell)**
 
 ```powershell
 py -3.13 -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
-.venv\Scripts\python.exe -m unittest discover -s tests -v
-.venv\Scripts\python.exe reproduce.py
-.venv\Scripts\python.exe verify_reproduction.py --strict
 ```
 
-Linux/macOS:
+**Linux**
 
 ```bash
 python3.13 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m unittest discover -s tests -v
-python reproduce.py
-python verify_reproduction.py --strict
 ```
 
-On Linux you can install a compatible CPU PyTorch wheel from the official CPU index before installing the requirements if you do not need CUDA. The model comparison uses the recorded CPU sequence experiments. No cloud services are used by the computation.
+The commands below use Windows PowerShell. On Linux, with the virtual environment activated, replace `.venv\Scripts\python.exe` with `python`.
 
-To validate inputs without running experiments:
+## 3. Run and verify
 
-```bash
-python reproduce.py --check-data --run-dir runs/input_check
-```
-
-This extracts the canonical CSVs and checks counts, so it requires disk space. The input-check run does not count as a reproduction. Each run uses a new output directory to prevent stale predictions or reference files from passing as freshly computed results.
-
-For unusual filenames:
-
-```bash
-python reproduce.py --ohlcv data/my_vendor_dump.sql --fundamentals data/my_fund_dump.sql
-```
-
-Select individual experiments, with a separate run directory for each:
-
-```bash
-python reproduce.py --stage forecast --run-dir runs/forecast
-python reproduce.py --stage surveillance --run-dir runs/surveillance
-python reproduce.py --stage efficiency --run-dir runs/efficiency
-python reproduce.py --stage models --run-dir runs/models
-python verify_reproduction.py --run-dir runs/forecast --strict
-```
-
-`models` also runs the forecasting pipeline, which generates the required features. Repeating `--stage` selects multiple stages. Running without `--stage` selects all four main stages. The original-export forensics experiment requires the original damaged/uncleaned exports, not the cleaned historical corpus. If available and cleared for use, place them in a separate `original_exports/` folder and run:
-
-```bash
-python reproduce.py --stage forensics-real --original-exports original_exports --run-dir runs/forensics_real
-```
-
-## 3. What is reproduced
-
-| Stage | Computation | Archived results |
-|---|---|---|
-| forecast | Trade/broker features, reconciliation, inferred corporate actions, panel and features, HGB ablations, LR baseline, shuffled and walk-forward evaluation, live simulation, conformal intervals, figure | `analysis/results/*.json` |
-| surveillance | Dictionary/delta store, round trip, turnover queries, daily features, count-min sketch, synthetic ring detection, controlled export corruption | `analysis/surveillance/results/` |
-| efficiency | Original January–June 2024 parts 30–33 subset, DuckDB and encoded Parquet, pre-aggregation, incremental updates | `analysis/efficiency/results/` and `analysis/surveillance/results/duckdb_comparison/` |
-| models | CPU tabular and sequence model comparisons, 2021–2026 walk-forward and shuffled CV, 1,000 day-block bootstrap summaries | `model_comparison/results/` |
-| forensics-real (optional) | Original export forensics | `analysis/surveillance/results/results_forensics_real.json` |
-
-The scripts regenerate intermediate files locally, including `ohlcv.pkl`, `fund_raw.pkl`, `fs_daily.pkl`, `broker_feats.pkl`, `canon_join.pkl`, `ca_events2.pkl`, `panel_base.pkl`, and all required `F_*.pkl`. No pickle input is required from Drive. Never deserialize third-party pickle files. Only locally generated intermediates are used.
-
-## 4. Read the verification report
-
-```text
-runs/reproduction/
-  status.json
-  input_manifest.json      # file hashes and observed input counts
-  environment.json         # Python, dependency versions, thread setting
-  commands.json            # original script commands executed
-  logs/                    # stage logs, local/private
-  work/                    # intermediate panel, predictions, figure and metrics
-  surveillance/            # store, round-trip and detector results
-  duckdb/                  # fresh benchmark results
-  efficiency/              # fresh benchmark results
-  models/                  # freshly trained predictions and summaries
-  verification.json        # exact comparison against archived aggregate references
-```
-
-The launcher returns a nonzero exit code on an input, execution or verification failure. `MATCH` means the selected deterministic/reference checks matched, not that the entire manuscript was independently validated. `DIFFER` and `MISSING` identify the actual differences; `NOT_VERIFIED` is not a pass. Counts and Boolean correctness gates must match. Default verification uses zero absolute tolerance (with a 1e-12 relative floating-point allowance). For exploratory diagnosis only, `--float-atol` can report comparison under a stated tolerance. Do not present a relaxed pass as an exact match.
-
-Runtime, throughput, compression size and speedup depend on the hardware, software, threading and filesystem, so their original values are kept as references and their fresh values are reported separately, not required to equal the historical measurements. The verifier checks logical benchmark gates and row counts. The original model reports span multiple software runs; the latest available v5 rows take precedence for matching model/target/protocol keys, while earlier rows fill gaps. Training libraries and CPU sequence runs can differ. The original main forecast evaluator uses 100 bootstrap resamples as in the supplied source; the model comparison uses 1,000. Do not alter seeds or thresholds to force agreement.
-
-Some original result-generation steps were not in v18. In particular the daily aggregate merge, SQL normalization and `stats_extra.json` diagnostic calculation have been reconstructed from the visible source and result schema. Their numerical equivalence still needs the real-data run. The latest manuscript is not included; see `REPRODUCIBILITY.md` for limitations and a paper-result mapping checklist.
-
-## 5. Data integrity and publication
-
-Authors should generate a manifest **from the original approved files**, before uploading them:
-
-```bash
-python make_data_manifest.py
-```
-
-Upload `data/SHA256SUMS` with the dataset. Share the published checksum list in a versioned release as well so readers can detect changes. The launcher checks the supplied manifest and additionally records extracted CSV hashes. Without an author-issued checksum list, matching counts alone do not authenticate the original vintage.
-
-Do not commit SQL dumps, raw trades, pickle files, logs, or generated results. `.gitignore` excludes them. Do not use `git add -f` on these files. Only share source data on Google Drive after confirming redistribution rights. The package deliberately does not assign a license on the authors' behalf; add the approved code license before public release. See `RELEASE_CHECKLIST.md`.
-
-## 6. Local and CI tests
-
-```bash
-python -m unittest discover -s tests -v
-```
-
-Synthetic fixtures exercise the adapters, aggregation, broker features, compressed store, and verification logic only. They are not evidence for the paper's numerical results. GitHub Actions is configured for Windows and Ubuntu smoke tests, not full-corpus benchmarks.
-
-## Alternative long-format fundamental dump (estimated-release)
-
-The original wide quarterly snapshot (5,625 rows) remains required for strict paper reproduction. A separate mode accepts the corrected `fundamental_symbol_data_all` SQL dump containing `metric`, `value_1`, `date`, and `date_basis`. Place only one fundamental dump in `data/` or select it explicitly. This mode produces a new experiment, not a verified reproduction of the archived paper.
+**Step 1 — Run unit tests**
 
 ```powershell
-.venv\Scripts\python.exe reproduce.py --fundamental-mode estimated-release --check-data --run-dir runs/input_check_v5
-.venv\Scripts\python.exe reproduce.py --fundamental-mode estimated-release --stage forecast --run-dir runs/estimated_release
+.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-`nepse_repro/fundamentals.py` documents exact metric aliases and priority. Annualized EPS is preferred (generic, basic, then diluted; no TTM substitution). Conflicting observations for a selected metric are left missing. Revenue growth is used only if an explicitly named source metric exists; sector IDs remain missing because the dump contains no historical sector mapping. No financial value is fabricated. The actual supplied dump converted to 5,813 symbol-quarter rows, not 5,625. The alternative mode relaxes only the original fundamental row-count gate, not bar or trade counts. `fundamental_conversion.json` records coverage and conflicts. Publication dates are estimates (earlier dates extrapolated); PIT and simulated live joins use them directly, and the nominal ablation uses a constructed release-minus-61-days proxy. Retrospective revisions remain unverified. The verification report deliberately prevents this alternative from claiming an exact paper match, even if some reference outputs agree. The source SQL and archived reference outputs remain unchanged.
+**Step 2 — Validate input files**
+
+```powershell
+.venv\Scripts\python.exe reproduce.py --fundamental-mode estimated-release --check-data --run-dir runs/input_check
+```
+
+This checks archive coverage, schemas, record counts and supplied checksums. It does not run the experiments.
+
+**Step 3 — Run all experiments**
+
+```powershell
+.venv\Scripts\python.exe reproduce.py --fundamental-mode estimated-release --run-dir runs/reproduction
+```
+
+**Step 4 — Compare with archived results**
+
+```powershell
+.venv\Scripts\python.exe verify_reproduction.py --run-dir runs/reproduction --strict
+```
+
+To run individual stages, add `--stage forecast`, `--stage surveillance`, `--stage efficiency` or `--stage models` to the reproduction command. The models stage also runs forecasting. Use a new `--run-dir` for each run; the launcher does not reuse existing directories. The optional `forensics-real` stage requires the original uncleaned exports (`--original-exports original_exports`).
+
+## 4. Inspect the results
+
+| File (inside the selected run directory) | Contents |
+| --- | --- |
+| `status.json` | Input, execution and overall verification status |
+| `input_manifest.json` | Observed counts and input checksums |
+| `environment.json` | Python, package versions and thread setting |
+| `fundamental_conversion.json` | Feature coverage, conflicts and date assumptions |
+| `verification.json` | Comparison with archived aggregate results |
+| `logs/`, `work/`, `surveillance/`, `duckdb/`, `efficiency/`, `models/` | Logs, generated features, predictions and experimental outputs |
+
+`MATCH` indicates that the selected reference checks agree within the verifier's numerical comparison policy. `DIFFER` identifies mismatched results, `MISSING` identifies absent outputs, and `NOT_VERIFIED` indicates that the overall checks did not pass. `INPUTS_CHECKED` is not a completed experiment. The verifier uses zero absolute tolerance and a relative allowance of 1e-12 by default. Runtime, throughput and storage measurements are reported separately because they depend on the execution environment.
+
+## 5. Reproducibility scope
+
+The supplied current data and estimated-release protocol differ from the archived experiment. Estimated publication dates are used directly for availability; earlier dates are extrapolated, and the nominal ablation uses a release-minus-61-days proxy. Conflicting or unavailable fundamental values remain missing, including revenue growth and sector IDs in the current dump. Historical publication dates and retrospective revisions are not independently verified.
+
+Consequently, a completed estimated-release run is a new experiment, not an exact reproduction of the archived paper. The verifier intentionally reports `NOT_VERIFIED` for forecasting under this mode, even if other checks match. A nonzero exit status may therefore indicate a reference mismatch rather than an execution failure; inspect `status.json` and `verification.json`.
+
+To attempt strict reproduction of the original protocol, obtain the original wide fundamental snapshot (5,625 rows) and original OHLCV snapshot (540,011 rows), restore the corresponding expected counts in `nepse_repro/inputs.py`, and use `--fundamental-mode original` in Steps 2 and 3 with fresh run directories. That mode uses the original nominal-date + 61-day availability proxy. Counts alone do not prove dataset identity.
+
+Full real-data reproduction and manuscript-table validation remain pending. Some original preprocessing steps were reconstructed from the archived source and result schema. See [REPRODUCIBILITY.md](REPRODUCIBILITY.md) for details. The archived aggregate results are preserved unchanged; unit tests use small synthetic fixtures and do not validate full-market findings.
+
+## 6. Dataset integrity and publication
+
+Authors should generate the checksum manifest once the intended dataset has been finalized and approved for sharing:
+
+```powershell
+.venv\Scripts\python.exe make_data_manifest.py
+```
+
+Publish the generated `data/SHA256SUMS` with the dataset and a versioned release. Reviewers should use the author-supplied manifest rather than regenerate it to suppress warnings. A manifest authenticates the published snapshot, not its historical provenance.
+
+Keep raw datasets, SQL dumps, local databases, pickle files and generated run outputs outside GitHub. Publish only redistribution-approved data. See [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) and [CITATION.cff](CITATION.cff) for release and citation information. Add the approved code license and final paper citation before public release.
