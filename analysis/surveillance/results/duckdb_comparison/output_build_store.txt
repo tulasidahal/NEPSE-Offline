@@ -1,0 +1,1 @@
+{"rows": 6558356, "build_sec": 15.6, "store_bytes": 29248696, "partitions": 6, "symbols": 402, "brokers": 89}

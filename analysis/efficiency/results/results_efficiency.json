@@ -1,0 +1,132 @@
+{
+ "env": {
+  "python": "3.13.5",
+  "duckdb": "1.4.2",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "cpu_count": 5,
+  "threads": 5,
+  "ram_gb": 6.2
+ },
+ "subset": {
+  "csv_files": 4,
+  "csv_bytes": 353261197,
+  "rows": 6558356,
+  "distinct_sn": 6558356
+ },
+ "E1_encoded_parquet": {
+  "plain": {
+   "sort": "trade_date, sn",
+   "options": "COMPRESSION_LEVEL 9, PARQUET_VERSION V2",
+   "bytes": 48816708,
+   "mb": 48.8,
+   "ratio_vs_csv": 7.24,
+   "build_sec": 2.2,
+   "lossless": true,
+   "q1_turnover_sec": 0.024,
+   "q2_pairs_one_month_sec": 0.024,
+   "daily_features": {
+    "n": 97,
+    "total_sec": 2.7,
+    "median_ms": 26.6,
+    "p95_ms": 36.7,
+    "max_ms": 82.0
+   },
+   "features_match_plain": true,
+   "stock_days": 30004
+  },
+  "enc_date_sorted": {
+   "sort": "trade_date, seq",
+   "options": "COMPRESSION_LEVEL 9, PARQUET_VERSION V2",
+   "bytes": 32485158,
+   "mb": 32.5,
+   "ratio_vs_csv": 10.87,
+   "build_sec": 2.0,
+   "lossless": true,
+   "q1_turnover_sec": 0.042,
+   "q2_pairs_one_month_sec": 0.062,
+   "daily_features": {
+    "n": 97,
+    "total_sec": 3.29,
+    "median_ms": 31.6,
+    "p95_ms": 49.6,
+    "max_ms": 139.2
+   },
+   "features_match_plain": true,
+   "stock_days": 30004
+  },
+  "enc_symbol_sorted": {
+   "sort": "symbol, trade_date, seq",
+   "options": "COMPRESSION_LEVEL 9, PARQUET_VERSION V2",
+   "bytes": 30740533,
+   "mb": 30.7,
+   "ratio_vs_csv": 11.49,
+   "build_sec": 2.9,
+   "lossless": true,
+   "q1_turnover_sec": 0.059,
+   "q2_pairs_one_month_sec": 0.04,
+   "daily_features": {
+    "n": 97,
+    "total_sec": 3.26,
+    "median_ms": 31.4,
+    "p95_ms": 49.3,
+    "max_ms": 120.4
+   },
+   "features_match_plain": true,
+   "stock_days": 30004
+  }
+ },
+ "E2_preaggregation": {
+  "source": "enc_symbol_sorted",
+  "trade_rows": 6558356,
+  "bar_rows": 30004,
+  "pair_rows": 4228940,
+  "row_reduction": 1.5,
+  "build_sec": 0.55,
+  "parquet_mb": 29.7,
+  "all_sessions_features_sec": {
+   "from_trades": 2.054,
+   "from_preagg": 1.446,
+   "speedup": 1.4
+  },
+  "per_session_features": {
+   "from_trades": {
+    "n": 97,
+    "total_sec": 2.8,
+    "median_ms": 26.3,
+    "p95_ms": 40.5,
+    "max_ms": 108.4
+   },
+   "from_preagg": {
+    "n": 97,
+    "total_sec": 2.66,
+    "median_ms": 26.9,
+    "p95_ms": 33.0,
+    "max_ms": 38.1
+   },
+   "median_speedup": 1.0
+  },
+  "features_match": true
+ },
+ "E3_incremental_update": {
+  "sessions_timed": 10,
+  "first_timed": "2024-06-03",
+  "last_timed": "2024-06-16",
+  "note": "incremental time covers aggregating the new session's trades, its daily features, and the rolling update",
+  "full_rebuild": {
+   "n": 10,
+   "total_sec": 17.22,
+   "median_ms": 1712.3,
+   "p95_ms": 1914.8,
+   "max_ms": 1914.8
+  },
+  "incremental": {
+   "n": 10,
+   "total_sec": 0.7,
+   "median_ms": 69.2,
+   "p95_ms": 83.3,
+   "max_ms": 83.3
+  },
+  "median_speedup": 24.7,
+  "results_match": true
+ }
+}

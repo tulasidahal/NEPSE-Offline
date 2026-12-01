@@ -1,0 +1,49 @@
+{
+ "env": {
+  "python": "3.13.5",
+  "duckdb": "1.4.2",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "cpu_count": 5,
+  "threads": 5,
+  "ram_gb": 6.2
+ },
+ "subset": {
+  "csv_files": 4,
+  "csv_bytes": 353261197,
+  "first_date": "2024-01-18",
+  "last_date": "2024-06-16",
+  "sessions": 97
+ },
+ "parquet": {
+  "bytes": 58097617,
+  "build_sec": 1.96,
+  "compression": "zstd",
+  "ratio_vs_csv": 6.08
+ },
+ "roundtrip": {
+  "csv_rows": 6558356,
+  "parquet_rows": 6558356,
+  "distinct_sn": 6558356,
+  "checksum_match": true
+ },
+ "q1_turnover_by_symbol": {
+  "parquet_sec": 0.045,
+  "csv_sec": 0.403,
+  "speedup": 9.0,
+  "results_match": true,
+  "symbols": 402
+ },
+ "q2_pair_matrix_one_month": {
+  "month": "2024-01",
+  "sec": 0.027,
+  "pairs": 6707
+ },
+ "daily_features": {
+  "sessions": 97,
+  "stock_days": 30004,
+  "total_sec": 2.7,
+  "median_ms": 26.3,
+  "p95_ms": 36.6,
+  "max_ms": 84.6
+ }
+}

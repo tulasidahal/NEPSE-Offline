@@ -1,0 +1,107 @@
+{
+ "cal_violation_rows": 90,
+ "cal_violation_days": [
+  "2019-03-09"
+ ],
+ "ohlc_order_violations": 2331,
+ "nonpositive_price_rows": 171,
+ "equity_rows": 398898,
+ "equity_symbols": 462,
+ "days": 1853,
+ "ohlcv_rows_fs_day_missing": 23035,
+ "ohlcv_days_without_fs": 78,
+ "ohlcv_rows_symbol_absent_on_fs_day": 8856,
+ "volume_convention_symbols": {
+  "raw": 199,
+  "adjusted": 18
+ },
+ "joined_rows": 367007,
+ "agreement": {
+  "ag_open": 0.8816,
+  "ag_high": 0.8852,
+  "ag_low": 0.781,
+  "ag_close": 0.8807,
+  "ag_volume": 0.9677
+ },
+ "all_fields_agree": 0.7008,
+ "volume_disagree_fs_short_share": 0.6252947120242506,
+ "days_fs_volume_ratio_lt_0.99": 540,
+ "days_joined": 1775,
+ "by_year": {
+  "2018": {
+   "ag_open": 0.5264,
+   "ag_high": 0.7516,
+   "ag_low": 0.7311,
+   "ag_close": 0.8014,
+   "ag_volume": 0.9694
+  },
+  "2019": {
+   "ag_open": 0.8013,
+   "ag_high": 0.8093,
+   "ag_low": 0.7876,
+   "ag_close": 0.8319,
+   "ag_volume": 0.958
+  },
+  "2020": {
+   "ag_open": 0.8016,
+   "ag_high": 0.7998,
+   "ag_low": 0.7772,
+   "ag_close": 0.7945,
+   "ag_volume": 0.8721
+  },
+  "2021": {
+   "ag_open": 0.8142,
+   "ag_high": 0.8132,
+   "ag_low": 0.7603,
+   "ag_close": 0.8248,
+   "ag_volume": 0.894
+  },
+  "2022": {
+   "ag_open": 0.8451,
+   "ag_high": 0.8399,
+   "ag_low": 0.7824,
+   "ag_close": 0.8488,
+   "ag_volume": 0.9754
+  },
+  "2023": {
+   "ag_open": 0.8652,
+   "ag_high": 0.8598,
+   "ag_low": 0.7813,
+   "ag_close": 0.8715,
+   "ag_volume": 0.9806
+  },
+  "2024": {
+   "ag_open": 0.9223,
+   "ag_high": 0.9129,
+   "ag_low": 0.8182,
+   "ag_close": 0.9298,
+   "ag_volume": 0.9968
+  },
+  "2025": {
+   "ag_open": 0.9396,
+   "ag_high": 0.9458,
+   "ag_low": 0.7675,
+   "ag_close": 0.871,
+   "ag_volume": 0.987
+  },
+  "2026": {
+   "ag_open": 0.9687,
+   "ag_high": 0.9832,
+   "ag_low": 0.7665,
+   "ag_close": 0.9911,
+   "ag_volume": 0.9913
+  }
+ },
+ "ca_events": 2770,
+ "ca_symbols": 229,
+ "volume_disagree": 11848,
+ "volume_disagree_fs_short": 7418,
+ "given_vol_agree": {
+  "n": 355159,
+  "vendor_low_above_trade_low": 0.1713,
+  "vendor_high_below_trade_high": 0.0593,
+  "vendor_low_below_trade_low": 0.0426,
+  "vendor_high_above_trade_high": 0.0488
+ },
+ "self_trade_qty_share": 0.0501
+}

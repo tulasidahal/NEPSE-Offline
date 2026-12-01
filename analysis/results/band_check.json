@@ -1,0 +1,8 @@
+{
+ "pre_share_abs_r_gt_10.5pct": 0.0026781084576944334,
+ "post_share_abs_r_gt_10.5pct": 0.006840549009223708,
+ "post_share_abs_r_gt_15.5pct": 0.0008385189108080674,
+ "pre_limitup_close_share": 0.011171131130446675,
+ "post_limitup_close_share_10": 0.005362107771746326,
+ "post_limitup_close_share_15": 0.002978948762081292
+}

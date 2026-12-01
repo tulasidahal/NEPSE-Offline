@@ -1,0 +1,21 @@
+{
+ "dir1_label_flip_rows": 940,
+ "dir1_rows": 395863,
+ "dir20_label_flip_rows": 7475,
+ "dir20_rows": 387786,
+ "limup_label_flip_rows": 123,
+ "post_rows": 45278,
+ "post_limup_true": 134,
+ "post_limup_if_10pct_rule": 243,
+ "raw_moves_beyond_band": 1523,
+ "adj_moves_beyond_band": 978,
+ "panel_rows": 398808,
+ "symbols": 462,
+ "valid_rows": 396312,
+ "date_min": "2018-10-01",
+ "date_max": "2026-11-05",
+ "fs_ok_rows": 355159,
+ "fs_missing_rows": 31801,
+ "fund_rows": 5625,
+ "fund_symbols": 270
+}

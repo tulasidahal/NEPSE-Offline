@@ -1,0 +1,1 @@
+{"Q1_turnover_by_symbol_store_sec": 0.46, "Q1_turnover_by_symbol_csv_sec": 1.79, "Q1_results_match": true, "Q2_broker_pair_matrix_one_month_sec": 0.09}

@@ -1,0 +1,371 @@
+{
+ "summary": {
+  "clean": {
+   "files": 9,
+   "detected": null,
+   "files_with_false_alarm": 2,
+   "false_alarm_types": [
+    "F6_sparse_days"
+   ]
+  },
+  "precision_loss": {
+   "files": 6,
+   "detected": 6,
+   "files_with_false_alarm": 0,
+   "false_alarm_types": []
+  },
+  "sci_notation": {
+   "files": 6,
+   "detected": 6,
+   "files_with_false_alarm": 0,
+   "false_alarm_types": []
+  },
+  "row_cap": {
+   "files": 3,
+   "detected": 3,
+   "files_with_false_alarm": 1,
+   "false_alarm_types": [
+    "F6_sparse_days"
+   ]
+  },
+  "date_reformat": {
+   "files": 6,
+   "detected": 6,
+   "files_with_false_alarm": 2,
+   "false_alarm_types": [
+    "F6_sparse_days"
+   ]
+  },
+  "sparse_days": {
+   "files": 6,
+   "detected": 6,
+   "files_with_false_alarm": 0,
+   "false_alarm_types": []
+  }
+ },
+ "files": [
+  {
+   "month": "2025-07",
+   "kind": "clean",
+   "fired": [],
+   "detected": null,
+   "false_alarm": []
+  },
+  {
+   "month": "2024-09",
+   "kind": "precision_loss",
+   "fired": [
+    "F1_id_precision_loss"
+   ],
+   "detected": true,
+   "false_alarm": []
+  },
+  {
+   "month": "2025-03",
+   "kind": "sci_notation",
+   "fired": [
+    "F2_id_sci_notation"
+   ],
+   "detected": true,
+   "false_alarm": []
+  },
+  {
+   "month": "2023-07",
+   "kind": "row_cap",
+   "fired": [
+    "F3_row_cap_truncation"
+   ],
+   "detected": true,
+   "false_alarm": []
+  },
+  {
+   "month": "2022-08",
+   "kind": "date_reformat",
+   "fired": [
+    "F4_date_reformatted",
+    "F6_sparse_days"
+   ],
+   "detected": true,
+   "false_alarm": [
+    "F6_sparse_days"
+   ]
+  },
+  {
+   "month": "2025-01",
+   "kind": "sparse_days",
+   "fired": [
+    "F6_sparse_days"
+   ],
+   "detected": true,
+   "false_alarm": []
+  },
+  {
+   "month": "2021-08",
+   "kind": "clean",
+   "fired": [],
+   "detected": null,
+   "false_alarm": []
+  },
+  {
+   "month": "2022-03",
+   "kind": "precision_loss",
+   "fired": [
+    "F1_id_precision_loss"
+   ],
+   "detected": true,
+   "false_alarm": []
+  },
+  {
+   "month": "2022-10",
+   "kind": "sci_notation",
+   "fired": [
+    "F2_id_sci_notation"
+   ],
+   "detected": true,
+   "false_alarm": []
+  },
+  {
+   "month": "2022-07",
+   "kind": "clean",
+   "fired": [
+    "F6_sparse_days"
+   ],
+   "detected": null,
+   "false_alarm": [
+    "F6_sparse_days"
+   ]
+  },
+  {
+   "month": "2021-06",
+   "kind": "date_reformat",
+   "fired": [
+    "F4_date_reformatted"
+   ],
+   "detected": true,
+   "false_alarm": []
+  },
+  {
+   "month": "2023-10",
+   "kind": "sparse_days",
+   "fired": [
+    "F6_sparse_days"
+   ],
+   "detected": true,
+   "false_alarm": []
+  },
+  {
+   "month": "2025-04",
+   "kind": "clean",
+   "fired": [],
+   "detected": null,
+   "false_alarm": []
+  },
+  {
+   "month": "2025-02",
+   "kind": "precision_loss",
+   "fired": [
+    "F1_id_precision_loss"
+   ],
+   "detected": true,
+   "false_alarm": []
+  },
+  {
+   "month": "2026-02",
+   "kind": "sci_notation",
+   "fired": [
+    "F2_id_sci_notation"
+   ],
+   "detected": true,
+   "false_alarm": []
+  },
+  {
+   "month": "2026-10",
+   "kind": "clean",
+   "fired": [],
+   "detected": null,
+   "false_alarm": []
+  },
+  {
+   "month": "2022-11",
+   "kind": "date_reformat",
+   "fired": [
+    "F4_date_reformatted"
+   ],
+   "detected": true,
+   "false_alarm": []
+  },
+  {
+   "month": "2023-01",
+   "kind": "sparse_days",
+   "fired": [
+    "F6_sparse_days"
+   ],
+   "detected": true,
+   "false_alarm": []
+  },
+  {
+   "month": "2023-12",
+   "kind": "clean",
+   "fired": [
+    "F6_sparse_days"
+   ],
+   "detected": null,
+   "false_alarm": [
+    "F6_sparse_days"
+   ]
+  },
+  {
+   "month": "2024-01",
+   "kind": "precision_loss",
+   "fired": [
+    "F1_id_precision_loss"
+   ],
+   "detected": true,
+   "false_alarm": []
+  },
+  {
+   "month": "2023-04",
+   "kind": "sci_notation",
+   "fired": [
+    "F2_id_sci_notation"
+   ],
+   "detected": true,
+   "false_alarm": []
+  },
+  {
+   "month": "2022-01",
+   "kind": "row_cap",
+   "fired": [
+    "F3_row_cap_truncation"
+   ],
+   "detected": true,
+   "false_alarm": []
+  },
+  {
+   "month": "2025-05",
+   "kind": "date_reformat",
+   "fired": [
+    "F4_date_reformatted"
+   ],
+   "detected": true,
+   "false_alarm": []
+  },
+  {
+   "month": "2021-03",
+   "kind": "sparse_days",
+   "fired": [
+    "F6_sparse_days"
+   ],
+   "detected": true,
+   "false_alarm": []
+  },
+  {
+   "month": "2022-12",
+   "kind": "clean",
+   "fired": [],
+   "detected": null,
+   "false_alarm": []
+  },
+  {
+   "month": "2021-09",
+   "kind": "precision_loss",
+   "fired": [
+    "F1_id_precision_loss"
+   ],
+   "detected": true,
+   "false_alarm": []
+  },
+  {
+   "month": "2021-02",
+   "kind": "sci_notation",
+   "fired": [
+    "F2_id_sci_notation"
+   ],
+   "detected": true,
+   "false_alarm": []
+  },
+  {
+   "month": "2024-04",
+   "kind": "clean",
+   "fired": [],
+   "detected": null,
+   "false_alarm": []
+  },
+  {
+   "month": "2021-11",
+   "kind": "date_reformat",
+   "fired": [
+    "F4_date_reformatted"
+   ],
+   "detected": true,
+   "false_alarm": []
+  },
+  {
+   "month": "2021-07",
+   "kind": "sparse_days",
+   "fired": [
+    "F6_sparse_days"
+   ],
+   "detected": true,
+   "false_alarm": []
+  },
+  {
+   "month": "2023-03",
+   "kind": "clean",
+   "fired": [],
+   "detected": null,
+   "false_alarm": []
+  },
+  {
+   "month": "2024-12",
+   "kind": "precision_loss",
+   "fired": [
+    "F1_id_precision_loss"
+   ],
+   "detected": true,
+   "false_alarm": []
+  },
+  {
+   "month": "2021-04",
+   "kind": "sci_notation",
+   "fired": [
+    "F2_id_sci_notation"
+   ],
+   "detected": true,
+   "false_alarm": []
+  },
+  {
+   "month": "2024-10",
+   "kind": "row_cap",
+   "fired": [
+    "F3_row_cap_truncation",
+    "F6_sparse_days"
+   ],
+   "detected": true,
+   "false_alarm": [
+    "F6_sparse_days"
+   ]
+  },
+  {
+   "month": "2025-09",
+   "kind": "date_reformat",
+   "fired": [
+    "F4_date_reformatted",
+    "F6_sparse_days"
+   ],
+   "detected": true,
+   "false_alarm": [
+    "F6_sparse_days"
+   ]
+  },
+  {
+   "month": "2023-05",
+   "kind": "sparse_days",
+   "fired": [
+    "F6_sparse_days"
+   ],
+   "detected": true,
+   "false_alarm": []
+  }
+ ]
+}

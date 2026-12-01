@@ -1,0 +1,1 @@
+{"feature_rows": 30004, "days": 97, "total_sec": 2.2, "per_day_ms_median": 15.9, "per_day_ms_p95": 19.8, "per_day_ms_max": 146.9, "max_day_rows": 304018, "trades_per_sec": 3865897}

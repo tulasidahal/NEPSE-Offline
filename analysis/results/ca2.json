@@ -1,0 +1,16 @@
+{
+ "candidates": 2503,
+ "symbols": 229,
+ "confirmed": 783,
+ "confirmed_up": 726,
+ "confirmed_down": 57,
+ "unconfirmed": 1720,
+ "confirm_rate_by_size": {
+  "0.01-0.03": 0.107,
+  "0.03-0.06": 0.201,
+  "0.06-0.15": 0.604,
+  "0.15-9": 0.797
+ },
+ "confirmed_up_pct_median": 12.0,
+ "confirmed_up_round_share": 0.614
+}

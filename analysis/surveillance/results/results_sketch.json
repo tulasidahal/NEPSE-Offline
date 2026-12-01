@@ -1,0 +1,22 @@
+{
+ "key_space": 5857225,
+ "exact_bytes": 46857800,
+ "exact_update_sec": 1.64,
+ "cm_update_sec_all_widths": 8.96,
+ "nonzero_keys": 2158323,
+ "cm_w16384": {
+  "bytes": 524288,
+  "top1000_mean_rel_err": 1.31037,
+  "top1000_max_rel_err": 14.86555
+ },
+ "cm_w65536": {
+  "bytes": 2097152,
+  "top1000_mean_rel_err": 0.31341,
+  "top1000_max_rel_err": 1.77273
+ },
+ "cm_w262144": {
+  "bytes": 8388608,
+  "top1000_mean_rel_err": 0.0709,
+  "top1000_max_rel_err": 1.43744
+ }
+}

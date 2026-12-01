@@ -1,0 +1,425 @@
+[
+ {
+  "file": "floorsheet_part1_2022-02-10_to_2022-05-23.csv",
+  "rows": 1676353,
+  "days": 44,
+  "findings": []
+ },
+ {
+  "file": "floorsheet_part2_2022-05-24_to_2022-08-01.csv",
+  "rows": 1667272,
+  "days": 46,
+  "findings": []
+ },
+ {
+  "file": "floorsheet_part3_2022-08-02_to_2022-11-13.csv",
+  "rows": 1680133,
+  "days": 61,
+  "findings": []
+ },
+ {
+  "file": "floorsheet_part4_2022-11-14_to_2023-01-23.csv",
+  "rows": 1654996,
+  "days": 43,
+  "findings": []
+ },
+ {
+  "file": "floorsheet_part5_2023-01-24_to_2023-02-20.csv",
+  "rows": 773571,
+  "days": 17,
+  "findings": []
+ },
+ {
+  "file": "floorsheet_2024-03-17_to_2024-03-31.csv",
+  "rows": 550999,
+  "days": 10,
+  "findings": []
+ },
+ {
+  "file": "floorsheet_data_2018_Q4.csv",
+  "rows": 254990,
+  "days": 59,
+  "findings": [
+   {
+    "check": "F6_sparse_days",
+    "days": 1,
+    "of_days": 59,
+    "examples": [
+     "2018-11-06"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "floorsheet_data_2019_Q1.csv",
+  "rows": 305966,
+  "days": 59,
+  "findings": []
+ },
+ {
+  "file": "floorsheet_data_2019_Q2.csv",
+  "rows": 522843,
+  "days": 61,
+  "findings": []
+ },
+ {
+  "file": "floorsheet_data_2019_Q3.csv",
+  "rows": 450799,
+  "days": 65,
+  "findings": []
+ },
+ {
+  "file": "floorsheet_data_2019_Q4.csv",
+  "rows": 285594,
+  "days": 57,
+  "findings": [
+   {
+    "check": "F6_sparse_days",
+    "days": 1,
+    "of_days": 57,
+    "examples": [
+     "2019-10-10"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "floorsheet_data_2020_Q1.csv",
+  "rows": 1000661,
+  "days": 56,
+  "findings": [
+   {
+    "check": "F6_sparse_days",
+    "days": 1,
+    "of_days": 56,
+    "examples": [
+     "2020-03-22"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "floorsheet_data_2020_Q2.csv",
+  "rows": 8283,
+  "days": 4,
+  "findings": []
+ },
+ {
+  "file": "floorsheet_data_2020_Q3.csv",
+  "rows": 1655158,
+  "days": 61,
+  "findings": [
+   {
+    "check": "F6_sparse_days",
+    "days": 2,
+    "of_days": 61,
+    "examples": [
+     "2020-07-01",
+     "2020-07-19"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "floorsheet_data_2020_Q4.csv",
+  "rows": 2733503,
+  "days": 60,
+  "findings": []
+ },
+ {
+  "file": "floorsheet_data_2021_Q1.csv",
+  "rows": 3930771,
+  "days": 60,
+  "findings": []
+ },
+ {
+  "file": "floorsheet_data_2021_Q2.csv",
+  "rows": 6370718,
+  "days": 62,
+  "findings": []
+ },
+ {
+  "file": "floorsheet_data_2021_Q3.csv",
+  "rows": 6455199,
+  "days": 61,
+  "findings": []
+ },
+ {
+  "file": "floorsheet_data_2021_Q4.csv",
+  "rows": 3009794,
+  "days": 56,
+  "findings": [
+   {
+    "check": "F6_sparse_days",
+    "days": 1,
+    "of_days": 56,
+    "examples": [
+     "2021-10-05"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "floorsheet_data_2022_Q1.csv",
+  "rows": 2878085,
+  "days": 60,
+  "findings": [
+   {
+    "check": "F6_sparse_days",
+    "days": 14,
+    "of_days": 60,
+    "examples": [
+     "2022-02-10",
+     "2022-02-13",
+     "2022-02-14"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "floorsheet_data_2022_Q2.csv",
+  "rows": 13624,
+  "days": 61,
+  "findings": [
+   {
+    "check": "F6_sparse_days",
+    "days": 10,
+    "of_days": 61,
+    "examples": [
+     "2022-04-07",
+     "2022-04-11",
+     "2022-04-17"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "floorsheet_data_2022_Q3.csv",
+  "rows": 18097,
+  "days": 71,
+  "findings": [
+   {
+    "check": "F6_sparse_days",
+    "days": 11,
+    "of_days": 71,
+    "examples": [
+     "2022-07-06",
+     "2022-07-21",
+     "2022-07-26"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "floorsheet_data_2022_Q4.csv",
+  "rows": 12151,
+  "days": 50,
+  "findings": [
+   {
+    "check": "F6_sparse_days",
+    "days": 7,
+    "of_days": 50,
+    "examples": [
+     "2022-11-02",
+     "2022-11-13",
+     "2022-11-29"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "floorsheet_data_2023_Q4.csv",
+  "rows": 3038544,
+  "days": 51,
+  "findings": [
+   {
+    "check": "F6_sparse_days",
+    "days": 1,
+    "of_days": 51,
+    "examples": [
+     "2023-12-10"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "floorsheet_data_2024_Q1.csv",
+  "rows": 4515098,
+  "days": 61,
+  "findings": [
+   {
+    "check": "F6_sparse_days",
+    "days": 11,
+    "of_days": 61,
+    "examples": [
+     "2024-03-04",
+     "2024-03-17",
+     "2024-03-18"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "floorsheet_data_2024_Q2.csv",
+  "rows": 3304314,
+  "days": 57,
+  "findings": []
+ },
+ {
+  "file": "floorsheet_data_2024_Q3.csv",
+  "rows": 1048576,
+  "days": 40,
+  "findings": [
+   {
+    "check": "F1_id_precision_loss",
+    "rows": 1048576,
+    "evidence": "1048576/1048576 16-digit ids end in 0 (expected ~10%)"
+   },
+   {
+    "check": "F3_row_cap_truncation",
+    "rows": 1048576,
+    "evidence": "row count equals a spreadsheet sheet limit"
+   },
+   {
+    "check": "F4_date_reformatted",
+    "rows": 1048576
+   },
+   {
+    "check": "F6_sparse_days",
+    "days": 1,
+    "of_days": 40,
+    "examples": [
+     "2024-07-01"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "floorsheet_data_2024_Q3_part1.csv",
+  "rows": 5486359,
+  "days": 33,
+  "findings": []
+ },
+ {
+  "file": "floorsheet_data_2024_Q3_part2.csv",
+  "rows": 3456359,
+  "days": 27,
+  "findings": []
+ },
+ {
+  "file": "floorsheet_data_2024_Q4.csv",
+  "rows": 3888632,
+  "days": 54,
+  "findings": []
+ },
+ {
+  "file": "floorsheet_part5_2023-01-24_to_2023-02-20.csv",
+  "rows": 773571,
+  "days": 17,
+  "findings": []
+ },
+ {
+  "file": "floorsheet_data_2023_Q1.csv",
+  "rows": 16901,
+  "days": 54,
+  "findings": [
+   {
+    "check": "F6_sparse_days",
+    "days": 4,
+    "of_days": 54,
+    "examples": [
+     "2023-01-01",
+     "2023-01-02",
+     "2023-01-09"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "floorsheet_data_2023_Q2.csv",
+  "rows": 2336302,
+  "days": 61,
+  "findings": []
+ },
+ {
+  "file": "floorsheet_data_2023_Q3.csv",
+  "rows": 3228527,
+  "days": 60,
+  "findings": []
+ },
+ {
+  "file": "floorsheet_data_2025_Q1.csv",
+  "rows": 4710679,
+  "days": 57,
+  "findings": []
+ },
+ {
+  "file": "floorsheet_data_2025_Q2.csv",
+  "rows": 4458261,
+  "days": 58,
+  "findings": []
+ },
+ {
+  "file": "floorsheet_data_2025_Q3.csv",
+  "rows": 5015944,
+  "days": 55,
+  "findings": [
+   {
+    "check": "F6_sparse_days",
+    "days": 1,
+    "of_days": 55,
+    "examples": [
+     "2025-09-18"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "floorsheet_data_2025_Q4.csv",
+  "rows": 3323379,
+  "days": 54,
+  "findings": []
+ },
+ {
+  "file": "floorsheet_data_2026_Q1.csv",
+  "rows": 5535783,
+  "days": 53,
+  "findings": [
+   {
+    "check": "F6_sparse_days",
+    "days": 1,
+    "of_days": 53,
+    "examples": [
+     "2026-03-09"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "floorsheet_data_2026_Q2.csv",
+  "rows": 4460295,
+  "days": 61,
+  "findings": []
+ },
+ {
+  "file": "floorsheet_data_2026_Q3.csv",
+  "rows": 1028760,
+  "days": 59,
+  "findings": [
+   {
+    "check": "F2_id_sci_notation",
+    "rows": 1028760
+   },
+   {
+    "check": "F4_date_reformatted",
+    "rows": 1028760
+   }
+  ]
+ },
+ {
+  "file": "floorsheet_data_2026_Q4.csv",
+  "rows": 1061313,
+  "days": 21,
+  "findings": []
+ }
+]
