@@ -13,7 +13,7 @@ Offline research artifact for the ICDE 2027 Industry & Application Track, based 
 
 ## 1. Download the data
 
-**Dataset:** [Google Drive folder URL to be added by the authors]
+**Dataset:** [to be uploaded]
 
 Download the following files into the repository's `data/` directory. Leave the floorsheet bundles compressed.
 
